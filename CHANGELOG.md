@@ -2,6 +2,11 @@
 
 Notable changes to HydraDOM. Versions will follow semantic versioning once the first one is tagged.
 
+## Unreleased
+
+- Builds with Xcode 26.6 as well as Xcode 27.1.
+- The README shows how Just, JustSDK and HydraDOM fit together, and AGENTS.md sums up what else Just can do.
+
 ## 0.1.0
 
 The first public version. No tag yet; the API can still change.

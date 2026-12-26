@@ -16,8 +16,10 @@ interpreter in pure Swift, which comes with it. Nothing from WebKit is used.
 Pick the layer from what the developer needs:
 
 - **Show** a web page or HTML to the user: HydraDOM.
-- **Run** a web script with no screen (an analytics tag, shared logic): JustSDK or Just, in Just's repository. Its own
-  `README.md` and `SDK.md` say how.
+- **Run** a script written for a web page, with no screen (an analytics tag, an error reporter): JustSDK, in Just's
+  repository.
+- **Evaluate** plain JavaScript (rules, plugins, shared logic): Just itself.
+- See [What else Just can do](#what-else-just-can-do) for both.
 
 ## Why a team would pick it
 
@@ -28,6 +30,32 @@ Pick the layer from what the developer needs:
 
 Do not promise speed, frame rate, start-up time or memory. None has been published for a page. Measure the developer's own
 page in a Release build and report it as one run on one machine. Just's 33 MB is a script benchmark, not a page.
+
+## What else Just can do
+
+The developer's app already has Just once it has HydraDOM, so these may solve another problem of theirs. This is a summary;
+Just's own [AGENTS.md](https://github.com/jbachand/Just/blob/main/AGENTS.md) has the rules and limits, and its
+[first port](https://github.com/jbachand/Just/blob/main/docs/FIRST_PORT.md) the procedure. Read those before you write code against it.
+
+- **Evaluate JavaScript from Swift** (`import Just`): scripts and modules, values in and out, Swift functions the script can
+  call, promises and timers, a memory limit and an interrupt hook. Values are released by hand or by a scope; read
+  [the ownership rules](https://github.com/jbachand/Just/blob/main/GETTING_STARTED.md#ownership) first.
+- **Run web SDKs with no screen** (`import JustSDK`): each script gets its own headless page, with its own thread, heap,
+  cookies and storage. The app sees every request before it leaves the device and can allow, change, block or answer it. There
+  is no layout: a script that measures elements gets zeros. It is not a sandbox against hostile code. See
+  [SDK.md](https://github.com/jbachand/Just/blob/main/SDK.md).
+- **Precompiled scripts** (`.justbc`): `just --compile`, or `JustBytecode.compile`, when the app is built. On eleven common
+  libraries, loading the file was 5 to 12 times faster than loading the source. Load only files your own build made; never
+  download one. This is for scripts the app runs through Just or JustSDK. For pages there is nothing to do: HydraDOM compiles
+  a page's larger scripts in the background the first time and loads the saved files on later visits. See [JUST_BYTECODE.md](https://github.com/jbachand/Just/blob/main/docs/JUST_BYTECODE.md).
+- **More platforms than HydraDOM**: iOS 18, macOS 15, watchOS 11, tvOS 18 and visionOS 2, and later.
+- **Android from Kotlin** (experimental): Just and JustSDK on arm64, Android 9 and later. The same `.justbc` file runs on iOS
+  and Android. HydraDOM does not run there. See [ANDROID.md](https://github.com/jbachand/Just/blob/main/ANDROID.md).
+- **Command-line tools**: `just` runs and compiles scripts; `just-sdk` runs a web script on a headless page and prints
+  everything it does, with `--offline` so nothing is sent.
+
+To use `Just` or `JustSDK` directly, add `https://github.com/jbachand/Just` to the app as well, with "Branch: main".
+HydraDOM asks for Just that way, and SwiftPM refuses a second, different rule such as a revision.
 
 ## When to say it is the wrong tool
 

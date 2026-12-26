@@ -34,6 +34,20 @@ struct ArticleScreen: View {
 Using a coding agent? [AGENTS.md](AGENTS.md) tells it how to integrate HydraDOM, what does not work yet, and how to show
 you one of your own app's pages in HydraDOM next to `WKWebView` as a first test ([docs/FIRST_PORT.md](docs/FIRST_PORT.md)).
 
+## How Just, JustSDK and HydraDOM fit together
+
+Just is the engine. JustSDK and HydraDOM are both built on it, and each layer can be used without the others above it.
+
+| You want to | Use | It runs on |
+|---|---|---|
+| **Show** a web page or HTML to the user | HydraDOM, this repository | iOS 26.2 and later |
+| **Run** a script written for a web page, with nothing on screen (an analytics tag, an error reporter, your site's own logic) | [JustSDK](https://github.com/jbachand/Just/blob/main/SDK.md), in Just's repository | iOS 18, macOS 15, watchOS 11, tvOS 18, visionOS 2 and later; Android from Kotlin (experimental) |
+| **Evaluate** plain JavaScript under your app's control (rules, plugins, shared logic) | [Just](https://github.com/jbachand/Just) | The same as JustSDK |
+
+HydraDOM brings Just with it. An app that also uses `Just` or `JustSDK` directly adds Just's package too, with
+"Branch: main". HydraDOM asks for Just that way, and SwiftPM refuses a second, different rule such as a revision. What else Just does, in short:
+[AGENTS.md](AGENTS.md#what-else-just-can-do).
+
 ## Status
 
 Version 0.1.0, not tagged yet. **This is an early release.** The API can change between commits, pages will draw
@@ -41,7 +55,7 @@ differently from Safari in places, and it has not had an independent security re
 
 - iOS 26.2 and later, iPhone. The package builds for iPad, but iPad has not been a target.
 - Not on Android, macOS, watchOS, tvOS or visionOS. (Just runs on more platforms; HydraDOM does not.)
-- Developed with Xcode 27.1 (Swift 6.4).
+- Developed with Xcode 27.1 (Swift 6.4). It also builds and passes its tests with Xcode 26.6.
 
 ### What works
 
