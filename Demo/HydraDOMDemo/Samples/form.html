@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip calculator</title>
+<style>
+  body { margin: 0; padding: 24px; font: 17px/1.4 -apple-system; background: #f2f2f7; color: #111 }
+  .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0, 0, 0, .08) }
+  label { display: block; margin-bottom: 14px; color: #555; font-size: 14px }
+  input[type=number] { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 10px 12px; font: 20px -apple-system; border: 1px solid #ccc; border-radius: 10px }
+  .choices { display: flex; gap: 8px; margin: 4px 0 18px }
+  button { flex: 1; padding: 12px 0; border: 0; border-radius: 10px; background: #e5e5ea; font: 600 16px -apple-system; color: #111 }
+  button[aria-pressed=true] { background: #0a7cff; color: #fff }
+  output { font-size: 32px; font-weight: 700 }
+</style>
+</head>
+<body>
+<div class="card">
+  <label>Bill <input id="bill" type="number" inputmode="decimal" value="48.50"></label>
+  <div class="choices"></div>
+  <output id="total"></output>
+</div>
+<script type="module">
+  const bill = document.querySelector('#bill'), total = document.querySelector('#total');
+  let tip = 18;
+  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const show = () => { total.textContent = money.format((parseFloat(bill.value) || 0) * (1 + tip / 100)); };
+  const buttons = [15, 18, 20].map(percent => {
+    const b = document.createElement('button');
+    b.textContent = percent + '%';
+    b.onclick = () => { tip = percent; buttons.forEach(x => x.setAttribute('aria-pressed', x === b)); show(); };
+    b.setAttribute('aria-pressed', percent === tip);
+    return b;
+  });
+  document.querySelector('.choices').append(...buttons);
+  bill.addEventListener('input', show);
+  show();
+</script>
+</body>
+</html>

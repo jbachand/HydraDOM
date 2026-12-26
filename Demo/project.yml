@@ -1,0 +1,53 @@
+# The demo app and the host of the package's tests. `xcodegen` in this folder writes HydraDOMDemo.xcodeproj.
+name: HydraDOMDemo
+options:
+  deploymentTarget:
+    iOS: "26.2"
+packages:
+  HydraDOM:
+    path: ..
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  HydraDOMDemo:
+    type: application
+    platform: iOS
+    sources:
+      - path: HydraDOMDemo
+        excludes: [Samples]
+      - path: HydraDOMDemo/Samples
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: HydraDOM
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.hydradom.demo
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: HydraDOM
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        CODE_SIGN_STYLE: Automatic
+  HydraDOMTests:
+    # Hosted in the demo app: the package draws into a window, and a bare xctest process has none.
+    type: bundle.unit-test
+    platform: iOS
+    sources: [../Tests/HydraDOMTests]
+    dependencies:
+      - target: HydraDOMDemo
+      - package: HydraDOM
+    settings:
+      base:
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  HydraDOMDemo:
+    build:
+      targets:
+        HydraDOMDemo: all
+        HydraDOMTests: [test]
+    run:
+      config: Release
+    test:
+      config: Debug
+      targets: [HydraDOMTests]

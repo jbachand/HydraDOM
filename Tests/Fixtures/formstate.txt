@@ -1,0 +1,26 @@
+<style>
+.m { height: 2px; background: rgb(200, 200, 200); margin: 2px 0; }
+#t[value="orig"] ~ #am { height: 14px; background: rgb(0, 160, 0); }
+#c { width: 20px; height: 20px; }
+#c:checked { width: 30px; }
+#c:default ~ #dm { height: 14px; background: rgb(200, 0, 0); }
+#t { width: 220px; height: 30px; font-size: 16px; }
+.out { font: 11px monospace; }
+</style>
+<form id="f"><input type="text" id="t" value="orig"> <input type="checkbox" id="c" checked> <textarea id="a">deftext</textarea>
+<div class="m" id="am"></div><div class="m" id="dm"></div></form>
+<div class="out" id="out1"></div><div class="out" id="out3"></div><div class="out" id="out2"></div>
+<button id="report">Report</button> <button id="reset">Reset</button>
+<script>
+var t = document.getElementById('t'), c = document.getElementById('c'), a = document.getElementById('a'), f = document.getElementById('f');
+function h(id) { return document.getElementById(id).offsetHeight; }
+function rep() {
+  return ['attr=' + t.getAttribute('value'), 'def=' + t.defaultValue, 'val=' + t.value,
+          'cattr=' + JSON.stringify(c.getAttribute('checked')), 'cdef=' + c.defaultChecked, 'cval=' + c.checked,
+          'aval=' + a.value, 'adef=' + a.defaultValue, 'am=' + h('am'), 'cw=' + c.offsetWidth, 'dm=' + h('dm')].join(' ');
+}
+t.value = 'script'; c.checked = false; a.value = 'scriptarea';
+document.getElementById('out1').textContent = 'S1 ' + rep();
+document.getElementById('report').addEventListener('click', function () { document.getElementById('out3').textContent = 'S3 ' + rep(); });
+document.getElementById('reset').addEventListener('click', function () { f.reset(); document.getElementById('out2').textContent = 'S2 ' + rep(); });
+</script>

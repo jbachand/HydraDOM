@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing</title>
+<style>body { margin: 20px; font: 16px -apple-system } canvas, svg { display: block; margin: 8px 0 24px; border-radius: 12px; background: #10151f }</style>
+</head>
+<body>
+<h2>Canvas</h2>
+<canvas id="c" width="700" height="360" style="width: 350px; height: 180px"></canvas>
+<h2>SVG</h2>
+<svg width="350" height="120" viewBox="0 0 350 120">
+  <defs><linearGradient id="g"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs>
+  <path d="M10 100 C 80 10, 130 10, 175 60 S 290 110, 340 20" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/>
+</svg>
+<script>
+  const g = document.getElementById('c').getContext('2d');
+  let t = 0;
+  function frame() {
+    g.clearRect(0, 0, 700, 360);
+    for (let i = 0; i < 24; i++) {
+      g.fillStyle = `hsl(${i * 15 + t} 80% 60%)`;
+      g.beginPath();
+      g.arc(30 + i * 28, 180 + Math.sin(i / 3 + t / 20) * 110, 12, 0, Math.PI * 2);
+      g.fill();
+    }
+    t++;
+    requestAnimationFrame(frame);
+  }
+  frame();
+</script>
+</body>
+</html>

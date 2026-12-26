@@ -1,0 +1,25 @@
+<style>
+p { margin: 0 }
+#x { width: 10px; height: 100px; background: #00f }
+#c:checked ~ #x { width: 200px }
+#s option { font-size: 11px }
+#s option:checked { font-size: 23px }
+#a { box-sizing: border-box; height: 20px }
+#a:placeholder-shown { height: 44px }
+</style>
+<input type="checkbox" id="c"><div id="x"></div>
+<select id="s"><option id="o0">zero</option><option id="o1">one</option><option id="o2">two</option></select>
+<textarea id="a" placeholder="empty">text</textarea>
+<p id="out">waiting</p>
+<script>
+setTimeout(function () {
+  document.getElementById('c').checked = true;
+  document.getElementById('s').selectedIndex = 2;
+  document.getElementById('a').value = '';
+  var o = document.querySelector('#s option:checked');
+  document.getElementById('out').textContent = 'changed ' + document.getElementById('s').selectedOptions[0].id
+    + ' q=' + (o ? o.id : 'none') + ' c=' + (document.querySelector('#c:checked') ? 'y' : 'n')
+    + ' p=' + (document.querySelector('#a:placeholder-shown') ? 'y' : 'n')
+    + ' w=' + document.getElementById('x').offsetWidth + ' h=' + document.getElementById('a').offsetHeight;
+}, 300);
+</script>
