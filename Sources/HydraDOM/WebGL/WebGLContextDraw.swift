@@ -1225,7 +1225,7 @@ extension WebGLContext {
         let src: RenderTarget?
         if let rf = readFramebuffer { src = target(of: rf, draw: false) } else {
             syncCanvasSize()
-            src = RenderTarget(key: Self.defaultTargetKey, colors: [dbColor.map { (texture: $0, level: 0, slice: 0, plane: 0, resolve: dbResolve, format: Self.rgba8Format) }],
+            src = RenderTarget(key: Self.defaultTargetKey, colors: [self.dbColor.map { (texture: $0, level: 0, slice: 0, plane: 0, resolve: self.dbResolve, format: Self.rgba8Format) }],
                                depth: dbDepthStencil, stencil: attributes.stencil ? dbDepthStencil : nil, width: dbWidth, height: dbHeight,
                                samples: dbSamples, isDefault: true)
         }
