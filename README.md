@@ -59,7 +59,8 @@ differently from Safari in places, and it has not had an independent security re
 
 ### What works
 
-Checked on iOS 26.2 and 27.1 simulators, in the demo app against `WKWebView` on the same page or by the package's tests:
+The package's tests and the demo's sample pages pass on an iOS 18.0 simulator too. The list below was checked on iOS 26.2 and
+27.1 simulators, in the demo app against `WKWebView` on the same page or by the package's tests:
 
 - Block, inline, flex, grid, table and positioned layout, floats, sticky and fixed boxes, custom properties, media and
   container queries, nesting and `:has()`, transforms (3D too), filters, gradients, transitions, `@keyframes` and `element.animate()`,

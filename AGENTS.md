@@ -86,7 +86,7 @@ Be direct when one of these is their case:
 8. **Messages from a page** arrive in `onAction` as a name and JSON text, only after a tap or typing, and only on pages whose
    policy is not `.all`. Code written for `window.webkit.messageHandlers` must change to `app.send(name, data)`.
 9. **Cookies and storage are not shared with `WKWebView`.** A page that is signed in there is signed out here.
-10. **Before iOS 26.4, do not let the last reference to a page or its view go inside a synchronous `TaskLocal.withValue { }`**
+10. **On iOS 18.4 to 26.3, do not let the last reference to a page or its view go inside a synchronous `TaskLocal.withValue { }`**
     that runs outside a task. A bug in the system's Swift runtime then aborts the app. It affects every main-actor class
     with an isolated `deinit`, not only HydraDOM's.
 11. **Never add `import WebKit` to the library**, and never claim to be Safari in `HydraIdentity.applicationName`.
