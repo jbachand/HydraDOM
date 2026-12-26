@@ -4,6 +4,7 @@ Notable changes to HydraDOM. Versions will follow semantic versioning once the f
 
 ## Unreleased
 
+- The minimum is iOS 18.0 instead of 26.2.
 - Builds with Xcode 26.6 as well as Xcode 27.1.
 - The README shows how Just, JustSDK and HydraDOM fit together, and AGENTS.md sums up what else Just can do.
 

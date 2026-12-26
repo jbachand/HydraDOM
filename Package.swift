@@ -12,7 +12,7 @@ let just: Package.Dependency = ProcessInfo.processInfo.environment["HYDRADOM_JUS
 
 let package = Package(
     name: "HydraDOM",
-    platforms: [.iOS("26.2")],
+    platforms: [.iOS("18.0")],
     products: [.library(name: "HydraDOM", targets: ["HydraDOM"])],
     dependencies: [just],
     targets: [

@@ -40,7 +40,7 @@ Just is the engine. JustSDK and HydraDOM are both built on it, and each layer ca
 
 | You want to | Use | It runs on |
 |---|---|---|
-| **Show** a web page or HTML to the user | HydraDOM, this repository | iOS 26.2 and later |
+| **Show** a web page or HTML to the user | HydraDOM, this repository | iOS 18 and later |
 | **Run** a script written for a web page, with nothing on screen (an analytics tag, an error reporter, your site's own logic) | [JustSDK](https://github.com/jbachand/Just/blob/main/SDK.md), in Just's repository | iOS 18, macOS 15, watchOS 11, tvOS 18, visionOS 2 and later; Android from Kotlin (experimental) |
 | **Evaluate** plain JavaScript under your app's control (rules, plugins, shared logic) | [Just](https://github.com/jbachand/Just) | The same as JustSDK |
 
@@ -53,7 +53,7 @@ HydraDOM brings Just with it. An app that also uses `Just` or `JustSDK` directly
 Version 0.1.0, not tagged yet. **This is an early release.** The API can change between commits, pages will draw
 differently from Safari in places, and it has not had an independent security review.
 
-- iOS 26.2 and later, iPhone. The package builds for iPad, but iPad has not been a target.
+- iOS 18 and later, iPhone. The package builds for iPad, but iPad has not been a target.
 - Not on Android, macOS, watchOS, tvOS or visionOS. (Just runs on more platforms; HydraDOM does not.)
 - Developed with Xcode 27.1 (Swift 6.4). It also builds and passes its tests with Xcode 26.6.
 
@@ -124,7 +124,7 @@ refuses that from a package pinned to a version.
 
 ## Try it on your own page
 
-You need Xcode with an iOS 26.2 or later simulator, and [xcodegen](https://github.com/yonaskolb/XcodeGen).
+You need Xcode with an iOS 18 or later simulator, and [xcodegen](https://github.com/yonaskolb/XcodeGen).
 
 ```sh
 git clone https://github.com/jbachand/HydraDOM && cd HydraDOM

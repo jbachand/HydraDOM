@@ -2,7 +2,7 @@
 name: HydraDOMDemo
 options:
   deploymentTarget:
-    iOS: "26.2"
+    iOS: "18.0"
 packages:
   HydraDOM:
     path: ..

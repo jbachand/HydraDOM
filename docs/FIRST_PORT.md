@@ -24,7 +24,7 @@ find . -name '*.html' -not -path '*/node_modules/*' -not -path '*/Pods/*' -not -
 ```
 
 For each web view, note which page it shows, who controls the page, whether the user must be signed in, whether the app and
-the page exchange messages, and the app's deployment target (HydraDOM needs iOS 26.2).
+the page exchange messages, and the app's deployment target (HydraDOM needs iOS 18).
 
 ## 2. Pick one page
 
@@ -49,7 +49,7 @@ One short message, then stop until the developer answers:
 - **What**: the screen and the page, in their words.
 - **Why it fits**, from the table, about their code.
 - **What they will see**: two pictures of the page and a list of differences.
-- **What could stop it**: the limits that are close, and the deployment target if it is below 26.2.
+- **What could stop it**: the limits that are close, and the deployment target if it is below 18.
 - **What happens on their side**: which address will be loaded and how often, and that their code stays as it is until they
   say yes.
 

@@ -5,7 +5,7 @@
 #   Demo/compare.sh sample:form                          # a file in HydraDOMDemo/Samples
 #   Demo/compare.sh http://localhost:8080/help.html out  # a local server; pictures go to ./out
 #
-# Needs Xcode with an iOS 26.2 or later simulator, and xcodegen (`brew install xcodegen`).
+# Needs Xcode with an iOS 18 or later simulator, and xcodegen (`brew install xcodegen`).
 # SIMULATOR=<name or id> picks the simulator (default: a booted iPhone, else the first available one).
 # WAIT=<seconds> is how long a page gets after its load event before its picture (default 5). LOAD=<seconds> is how long to
 # wait for that event (default 90). CONFIG=Debug builds Debug (slow scripts).
@@ -17,10 +17,10 @@ cd "$(dirname "$0")"
 
 SIM="${SIMULATOR:-}"
 if [ -z "$SIM" ]; then
-    LIST="$(xcrun simctl list devices available | awk '/^-- iOS/ { ok = ($3 + 0 >= 26.2) } ok && /iPhone/')"
+    LIST="$(xcrun simctl list devices available | awk '/^-- iOS/ { ok = ($3 + 0 >= 18) } ok && /iPhone/')"
     SIM="$(printf '%s\n' "$LIST" | { grep Booted || true; } | head -1 | grep -oE '[0-9A-F-]{36}' || true)"
     [ -n "$SIM" ] || SIM="$(printf '%s\n' "$LIST" | head -1 | grep -oE '[0-9A-F-]{36}' || true)"
-    [ -n "$SIM" ] || { echo "No iPhone simulator with iOS 26.2 or later. Add one in Xcode, Settings, Components." >&2; exit 1; }
+    [ -n "$SIM" ] || { echo "No iPhone simulator with iOS 18 or later. Add one in Xcode, Settings, Components." >&2; exit 1; }
 fi
 xcrun simctl bootstatus "$SIM" -b > /dev/null
 

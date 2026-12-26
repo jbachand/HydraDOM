@@ -3,8 +3,8 @@
 # TESTS=HydraDOMTests/DocSamplesTests runs one class. The log goes to Demo/build/test.log.
 set -euo pipefail
 cd "$(dirname "$0")"
-SIM="${SIMULATOR:-$(xcrun simctl list devices available | awk '/^-- iOS/ { ok = ($3 + 0 >= 26.2) } ok && /iPhone/' | grep -oE '[0-9A-F-]{36}' | tail -1 || true)}"
-[ -n "$SIM" ] || { echo "No iPhone simulator with iOS 26.2 or later. Add one in Xcode, Settings, Components." >&2; exit 1; }
+SIM="${SIMULATOR:-$(xcrun simctl list devices available | awk '/^-- iOS/ { ok = ($3 + 0 >= 18) } ok && /iPhone/' | grep -oE '[0-9A-F-]{36}' | tail -1 || true)}"
+[ -n "$SIM" ] || { echo "No iPhone simulator with iOS 18 or later. Add one in Xcode, Settings, Components." >&2; exit 1; }
 xcodegen --quiet
 mkdir -p build
 code=0

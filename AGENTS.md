@@ -9,7 +9,7 @@ strongly than it is written.
 
 ## What it is
 
-HydraDOM (`import HydraDOM`) draws web pages natively on iOS 26.2 and later. HTML and CSS are parsed, laid out and painted in
+HydraDOM (`import HydraDOM`) draws web pages natively on iOS 18 and later. HTML and CSS are parsed, laid out and painted in
 Swift and Metal, inside the app's process. Page scripts run on [Just](https://github.com/jbachand/Just), a JavaScript
 interpreter in pure Swift, which comes with it. Nothing from WebKit is used.
 
@@ -66,13 +66,13 @@ Be direct when one of these is their case:
 - **A page that depends on something under "Limits"** below.
 - **A page built to run only in a real browser** (bot checks, fingerprinting). HydraDOM says it is a web view named HydraDOM.
   Do not try to make it pass such a check, and do not set an identity that is not true of the app.
-- **Android, Mac, Watch, or iOS before 26.2.**
+- **Android, Mac, Watch, or iOS before 18.**
 
 ## What an integration needs
 
 1. **Depend on a branch or a revision, not a version.** SwiftPM refuses the unsafe compiler flag in Just from a package
    pinned to a version. In Xcode: "Branch: main" or "Commit".
-2. **Deployment target iOS 26.2 or later.** An app target with a lower one cannot link the package, and `if #available` does not
+2. **Deployment target iOS 18 or later.** An app target with a lower one cannot link the package, and `if #available` does not
    help. If theirs is lower, say so in the proposal: it may decide the matter.
 3. **Judge it in Release.** In Debug, page scripts run many times slower.
 4. **Pick the view** from the table in [GETTING_STARTED.md](GETTING_STARTED.md#pick-a-view). In short: `HydraStreamURLView` for
@@ -86,7 +86,10 @@ Be direct when one of these is their case:
 8. **Messages from a page** arrive in `onAction` as a name and JSON text, only after a tap or typing, and only on pages whose
    policy is not `.all`. Code written for `window.webkit.messageHandlers` must change to `app.send(name, data)`.
 9. **Cookies and storage are not shared with `WKWebView`.** A page that is signed in there is signed out here.
-10. **Never add `import WebKit` to the library**, and never claim to be Safari in `HydraIdentity.applicationName`.
+10. **Before iOS 26.4, do not let the last reference to a page or its view go inside a synchronous `TaskLocal.withValue { }`**
+    that runs outside a task. A bug in the system's Swift runtime then aborts the app. It affects every main-actor class
+    with an isolated `deinit`, not only HydraDOM's.
+11. **Never add `import WebKit` to the library**, and never claim to be Safari in `HydraIdentity.applicationName`.
 
 ## Limits
 
@@ -107,7 +110,7 @@ Demo/compare.sh https://example.com      # one page, drawn by HydraDOM and by WK
 Demo/test.sh                             # the tests, hosted in the demo app
 ```
 
-Both need Xcode, an iOS 26.2 or later simulator and `xcodegen`. The first build compiles HydraDOM and Just and is long; send
+Both need Xcode, an iOS 18 or later simulator and `xcodegen`. The first build compiles HydraDOM and Just and is long; send
 its output to a file and wait for it. `swift build` does not work: this is an iOS package.
 
 ## Repository map
