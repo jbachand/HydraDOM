@@ -143,7 +143,7 @@ nonisolated final class JustPageHost: JustInteractionHost, JustComputedStyleHost
     #if !os(watchOS)
     private var webGLHost: JustPageWebGLHost?
     #endif
-    private var frameHost: JustPageFrameHost?
+    private(set) var frameHost: JustPageFrameHost?
 
     /// The realm a media element's node lives in: a frame realm for a frame document's `<video>` / `<audio>`, else
     /// the page's. The media host is shared with frame realms (`configureFrameRealm`), and its replies (connected,

@@ -291,8 +291,8 @@ final class NestedBrowsingContextStore {
         if let userAgent { self.userAgent = userAgent }
     }
 
-    /// The browser's document has frames (stream pages' frames are not the browser's).
-    var hasContexts: Bool { pages.isEmpty ? !contexts.isEmpty : contexts.values.contains { $0.pageID == nil } }
+    /// Some page has frames (its painter looks up its own with `contextsInTreeOrder(from:)`).
+    var hasContexts: Bool { !contexts.isEmpty }
 
     /// Back/forward cache (BackForwardCache.swift): the frozen page's nested browsing contexts and
     /// the engine hooks that serve them leave with it and come back at its restore.

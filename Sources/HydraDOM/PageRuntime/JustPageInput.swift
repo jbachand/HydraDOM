@@ -21,6 +21,7 @@ nonisolated final class JustPageInput {
 
     func tap(_ node: HNode, at point: CGPoint) -> PageTapOutcome {
         defer { page.finishHostTask() }
+        page.frameHost?.prepareInput(at: node)
         let chain = ancestors(of: node)
         let point = rounded(point)
         mouse(.pointer, "pointerover", at: node, point, pressed: true)
@@ -71,7 +72,7 @@ nonisolated final class JustPageInput {
 
     func dragTouch(_ node: HNode, phase: Int, at point: CGPoint) {
         let point = rounded(point)
-        if phase == 0 { drag = (node, point) }
+        if phase == 0 { drag = (node, point); page.frameHost?.prepareInput(at: node) }
         guard (0...3).contains(phase), let current = drag else { return }
         let active = phase < 2
         drag = active ? (current.node, point) : nil
@@ -87,6 +88,7 @@ nonisolated final class JustPageInput {
     @discardableResult
     func edit(_ node: HNode, key: String?, code: String?, data: String?, inputType: String?, value: String?, selectionAfterEdit: NSRange? = nil) -> Bool {
         defer { page.finishHostTask() }
+        page.frameHost?.prepareInput(at: node)
         guard key != nil || data != nil || inputType != nil else {
             if let value { page.setUserValue(value, for: node, selectionAfterEdit: selectionAfterEdit) }
             page.dispatch(JustHostEvent(.event, "input", bubbles: true, composed: true), at: node)
@@ -113,7 +115,10 @@ nonisolated final class JustPageInput {
     }
 
     func focus(_ node: HNode, focused: Bool) {
-        guard let context = page.context, page.isOpen else { return }
+        guard page.isOpen else { return }
+        page.frameHost?.prepareInput(at: node)
+        // A field in a frame: its own realm's, or its wrapper would be the page's and its scripts read other state.
+        guard let context = page.frameHost?.contextOwning(node) ?? page.context else { return }
         if focused {
             if let previous = hnode(host: context.focusedNode), previous != node { endEdit(previous) }
             context.hostFocusChanged(to: node.host)
@@ -134,7 +139,7 @@ nonisolated final class JustPageInput {
         defer { page.finishHostTask() }
         defer { keyboard("keyup", at: node, key: "Enter", code: "Enter") }
         guard keyDown(node, key: "Enter", code: "Enter") else { return "prevented" }
-        return page.context?.implicitlySubmitForm(for: node.host).rawValue ?? "none"
+        return (page.frameHost?.contextOwning(node) ?? page.context)?.implicitlySubmitForm(for: node.host).rawValue ?? "none"
     }
 
     private func keyDown(_ node: HNode, key: String, code: String) -> Bool {

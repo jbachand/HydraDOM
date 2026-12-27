@@ -452,6 +452,12 @@ nonisolated final class JustPageFrameHost: JustFrameHost, @unchecked Sendable {
         return document == topDocument ? page?.context : realmByDocument[document.id]
     }
 
+    /// The user touched `node`: a frame without scripts gets its realm now, for its inline handlers, links and forms.
+    func prepareInput(at node: HNode) {
+        guard !token.isRetired, contextOwning(node) == nil, let document = hnode(host: node.host.justOwnerDocument) else { return }
+        _ = context(forEmbedder: document)
+    }
+
     /// Only realms that belong to the page's current tree. A frame without a realm
     /// has no script listeners, so enumerating visibility does not instantiate one.
     func lifecycleFrames() -> [JustPageLifecycleFrame] {
