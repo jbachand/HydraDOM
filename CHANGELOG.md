@@ -6,6 +6,7 @@ Notable changes to HydraDOM. Versions will follow semantic versioning once the f
 
 - An `iframe` on a streamed page is drawn. It came up empty before.
 - Taps, typing and links work in a frame that has no scripts of its own, and a frame's scripts read what is typed.
+- Style sheets, their imports and web fonts of a streamed page follow `<base href>`.
 - The minimum is iOS 18.0 instead of 26.2.
 - Builds with Xcode 26.6 as well as Xcode 27.1.
 - The README shows how Just, JustSDK and HydraDOM fit together, and AGENTS.md sums up what else Just can do.

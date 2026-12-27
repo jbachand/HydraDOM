@@ -1412,9 +1412,11 @@ nonisolated final class HydraStreamPipeline: @unchecked Sendable {
     /// fetches nothing it was not allowed to).
     private func currentSheets(_ viewport: CSSViewport) -> [CSSStyleSheet] {
         if sheetFeatures, !Self.importsLegacy {   // HydraPage's list: each sheet's fetched @imports just before it
-            return HydraStaticPage.sheets(document: document, baseURL: baseURL, viewport: viewport, linkedSheets: linkedSheets)
+            return HydraStaticPage.sheets(document: document, baseURL: DocumentBaseURL.of(document, fallback: baseURL), viewport: viewport,
+                                         linkedSheets: linkedSheets)
         }
         var sheets: [CSSStyleSheet] = []
+        let baseURL = DocumentBaseURL.of(document, fallback: baseURL)
         document.forEachInTreeOrder { node in
             if node.tagName == "style" || node.tagName == "link",
                !HydraSheetImports.mediaMatches(node.attributeValue("media"), viewport: viewport) { return }
@@ -1455,7 +1457,7 @@ nonisolated final class HydraStreamPipeline: @unchecked Sendable {
     /// A script change that can alter the sheet set: a style / link element itself, a text child of one, or a parent
     /// whose children include one (an insertion or removal reports the parent).
     private static func touchesSheets(_ n: HNode) -> Bool {
-        func isSheet(_ x: HNode) -> Bool { x.tagName == "style" || x.tagName == "link" }
+        func isSheet(_ x: HNode) -> Bool { x.tagName == "style" || x.tagName == "link" || x.tagName == "base" }
         if isSheet(n) { return true }
         if let p = n.parent, isSheet(p) { return true }
         if n.children.contains(where: isSheet) { return true }
@@ -1467,7 +1469,8 @@ nonisolated final class HydraStreamPipeline: @unchecked Sendable {
         var all = ""
         signatureNodesFound.removeAll(keepingCapacity: true)
         document.forEachInTreeOrder { node in
-            if node.tagName == "style" || node.tagName == "link" { signatureNodesFound.append(node) }
+            if node.tagName == "style" || node.tagName == "link" || node.tagName == "base" { signatureNodesFound.append(node) }
+            if node.tagName == "base" { hasher.combine(node.attributeValue("href")) }   // the sheets' URLs follow it
             if node.tagName == "style" {
                 let t = CSSOMSheetOverrides.cssText(ofStyleElement: node)
                 hasher.combine(t); all += t
@@ -1495,6 +1498,7 @@ nonisolated final class HydraStreamPipeline: @unchecked Sendable {
     private var sheetScan = HydraStreamSheetScan.State()
     private func fetchNewSheetsUnbatched() {
         let imports = sheetFeatures && !Self.importsLegacy
+        let baseURL = DocumentBaseURL.of(document, fallback: baseURL)   // `<base href>`; HydraPage does the same
         document.forEachInTreeOrder { node in
             if imports, node.tagName == "style" {
                 let text = CSSOMSheetOverrides.cssText(ofStyleElement: node)

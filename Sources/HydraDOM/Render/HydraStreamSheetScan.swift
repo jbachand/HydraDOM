@@ -50,7 +50,7 @@ nonisolated enum HydraStreamSheetScan {
         return false
     }
 
-    private static func isSheet(_ n: HNode) -> Bool { n.tagName == "style" || n.tagName == "link" }
+    private static func isSheet(_ n: HNode) -> Bool { n.tagName == "style" || n.tagName == "link" || n.tagName == "base" }
 
     /// A changed node that can add or change a sheet: a `<style>` / `<link>` (an attribute or its text), the text
     /// child of one, the parent of one, or (a child-list change) a parent whose children's subtrees hold one.
